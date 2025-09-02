@@ -1,0 +1,2 @@
+import React,{useEffect,useState} from 'react'; import { safeGet } from '../api';
+export default function Products(){ const [items,setItems]=useState([]); useEffect(()=> safeGet('/master/products','products').then(setItems),[]); return (<div className='card'><h3>Products</h3><table className='table'><thead><tr><th>ID</th><th>SKU</th><th>Name</th><th>Unit Price</th><th>Unit Cost</th></tr></thead><tbody>{items.map(p=> <tr key={p.id}><td>{p.id}</td><td>{p.sku}</td><td>{p.name}</td><td>{p.unit_price}</td><td>{p.unit_cost}</td></tr>)}</tbody></table></div>); }

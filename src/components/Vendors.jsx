@@ -1,0 +1,2 @@
+import React,{useEffect,useState} from 'react'; import { safeGet } from '../api';
+export default function Vendors(){ const [vendors,setVendors]=useState([]); useEffect(()=> safeGet('/master/vendors','vendors').then(setVendors),[]); return (<div className='card'><h3>Vendors</h3><table className='table'><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Credit Limit</th></tr></thead><tbody>{vendors.map(v=> <tr key={v.id}><td>{v.id}</td><td>{v.name}</td><td>{v.email}</td><td>{v.phone}</td><td>{v.credit_limit||0}</td></tr>)}</tbody></table></div>); }

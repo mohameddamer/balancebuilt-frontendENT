@@ -1,0 +1,2 @@
+import React,{useEffect,useState} from 'react'; import { safeGet } from '../api';
+export default function Warehouses(){ const [list,setList]=useState([]); useEffect(()=> safeGet('/master/warehouses','warehouses').then(setList),[]); return (<div className='card'><h3>Warehouses</h3><table className='table'><thead><tr><th>ID</th><th>Name</th><th>Location</th></tr></thead><tbody>{list.map(w=> <tr key={w.id}><td>{w.id}</td><td>{w.name}</td><td>{w.location}</td></tr>)}</tbody></table></div>); }

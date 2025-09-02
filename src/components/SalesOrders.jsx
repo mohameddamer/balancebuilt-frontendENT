@@ -1,0 +1,2 @@
+import React,{useEffect,useState} from 'react'; import { safeGet } from '../api';
+export default function SalesOrders(){ const [orders,setOrders]=useState([]); useEffect(()=> safeGet('/procurement/sales_orders','sales_orders').then(setOrders),[]); return (<div className='card'><h3>Sales Orders</h3><table className='table'><thead><tr><th>ID</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>{orders.map(o=> <tr key={o.id}><td>{o.id}</td><td>{o.customer_name}</td><td>{o.total_amount}</td><td>{o.status}</td></tr>)}</tbody></table></div>); }
